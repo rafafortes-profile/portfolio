@@ -33,6 +33,11 @@
       ['.case02-hierarchy .case02-eyebrow', '.case02-hierarchy h2', '.case02-hierarchy .case02-copy > p'],
       ['.case02-hierarchy-card'],
       ['.case02-delivery .case-aside', '.case02-delivery .case02-copy > p'],
+      ['.case03-editorial .case-aside', '.case03-editorial .case-large-copy > p'],
+      ['.case03-feature-image', '.case03-feature .case-aside', '.case03-feature .case03-copy > p'],
+      ['.case03-craft-intro h2', '.case03-craft-intro .case03-copy > p'],
+      ['.case03-components > figure > *'],
+      ['.case03-decision-image', '.case03-decision .case-aside', '.case03-decision .case03-copy > p'],
       ['.case-footer-edition', '.case-footer h2'],
       ['.case-footer-signature', '.case-footer-contact > a'],
     ];

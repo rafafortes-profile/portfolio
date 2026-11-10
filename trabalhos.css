@@ -83,8 +83,6 @@
   margin-top: calc(1.6666666667 * var(--layout-unit));
 }
 
-.work-card:last-child .work-title { width: calc(17.7083333333 * var(--layout-unit)); }
-
 .work-meta {
   margin-top: calc(1.25 * var(--layout-unit));
   font-size: calc(0.9117361111 * var(--layout-unit));
@@ -109,7 +107,7 @@
   .work-copy { margin-top: 28px; }
   .work-card:first-child .work-copy { padding-left: 0; }
   .work-number, .work-title { font-size: 22px; line-height: 28px; }
-  .work-title, .work-card:last-child .work-title { width: 100%; min-height: 56px; margin-top: 20px; }
+  .work-title { width: 100%; min-height: 56px; margin-top: 20px; }
   .work-meta { margin-top: 16px; font-size: 13px; line-height: 18px; }
   .work-divider { width: calc(100% - 6px); height: 1px; margin-top: 32px; }
   .work-card:first-child .work-divider { margin-left: 0; }

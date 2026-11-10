@@ -52,6 +52,7 @@
 
   async function swapPage(page, historyMode) {
     if (page === currentPage) return;
+    const preserveHeaderDate = currentPage !== 'home' && page !== 'home';
     // Keep the current page on screen until the next page's assets are ready.
     await prepareImages(page);
     await intro.finish({ preserveVisual: true });
@@ -67,7 +68,10 @@
     next.id = 'page-content';
     next.className = pages[page].mainClass;
     next.innerHTML = pages[page].content;
-    if (!reducedMotion.matches) document.documentElement.classList.add('intro-pending');
+    if (!reducedMotion.matches) {
+      document.documentElement.classList.toggle('intro-date-static', preserveHeaderDate);
+      document.documentElement.classList.add('intro-pending');
+    }
     // The header stays mounted: no new document, font reload, or blank frame.
     previous.replaceWith(next);
     animations.forEach(animation => animation.cancel());
@@ -86,7 +90,7 @@
     }
     window.scrollTo(0, 0);
     window.dispatchEvent(new CustomEvent('portfolio:pagechange'));
-    intro.play();
+    intro.play({ preserveHeaderDate });
     next.tabIndex = -1;
     next.focus({ preventScroll: true });
   }

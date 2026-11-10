@@ -152,6 +152,7 @@ a:focus-visible {
 
 .intro-pending [data-intro-reveal],
 .intro-pending h1,
+.intro-pending:not(.intro-date-static) .date,
 .intro-menu-pending .navigation,
 .intro-menu-pending .date,
 .intro-pending .expertise,
@@ -193,6 +194,7 @@ a:focus-visible {
 
   .intro-pending [data-intro-reveal],
   .intro-pending h1,
+  .intro-pending:not(.intro-date-static) .date,
   .intro-menu-pending .navigation,
   .intro-menu-pending .date,
   .intro-pending .expertise,
