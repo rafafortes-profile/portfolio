@@ -15,7 +15,6 @@
 .home-word-mask { display: block; overflow: hidden; padding-bottom: .15em; margin-bottom: -.15em; }
 .home-word-mask:last-child { text-align: right; }
 .home-word-mask > span { position: relative; display: block; }
-.home-intro-letter { position: absolute; top: 0; display: block; color: #000; pointer-events: none; }
 .home .date { position: absolute; top: calc(32.91666666667 * var(--layout-unit)); left: calc(4.86111111111 * var(--layout-unit)); margin: 0; font-size: calc(1.40972222222 * var(--layout-unit)); line-height: calc(1.73611111111 * var(--layout-unit)); }
 .home-stack { position: relative; min-width: 0; height: calc(37.5 * var(--layout-unit)); isolation: isolate; container-type: inline-size; }
 .home-card { position: absolute; top: var(--card-y); left: var(--card-x); z-index: var(--card-z); display: block; width: calc(21.18055555556 * var(--layout-unit)); height: calc(28.19444444444 * var(--layout-unit)); border-radius: calc(1.25 * var(--layout-unit)); transform: translate3d(calc(var(--deck-x,0px) * var(--depth)),calc(var(--deck-y,0px) * var(--depth)),0) rotate(calc(var(--deck-tilt,0deg) * var(--depth))); transition: transform 700ms cubic-bezier(.22,1,.36,1); }

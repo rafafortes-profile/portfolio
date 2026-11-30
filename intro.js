@@ -49,7 +49,6 @@ async function playIntro({ preserveHeaderDate = false } = {}) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const originalText = title.textContent;
   const animations = [];
-  const homeLines = new Map();
   const homeCards = isHome ? Array.from(document.querySelectorAll('[data-home-card]')) : [];
   const homeStack = isHome ? document.querySelector('[data-home-stack]') : null;
   const imageController = new AbortController();
@@ -74,12 +73,7 @@ async function playIntro({ preserveHeaderDate = false } = {}) {
   });
   let homeCardsEntrance = Promise.resolve();
   const restoreTitle = () => {
-    if (isHome) {
-      homeLines.forEach((text, line) => {
-        line.textContent = text;
-        line.style.removeProperty('color');
-      });
-    } else title.textContent = originalText;
+    if (!isHome) title.textContent = originalText;
     title.style.removeProperty('color');
     title.removeAttribute('aria-label');
   };
@@ -135,32 +129,12 @@ async function playIntro({ preserveHeaderDate = false } = {}) {
     const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
     const introStart = performance.now();
     if (isHome) {
-      let characterIndex = 0;
+      // Reveal both native words together while preserving their layout and kerning.
       title.querySelectorAll('[data-home-title-line]').forEach(line => {
-        const text = line.firstChild;
-        const word = line.textContent;
-        const left = line.getBoundingClientRect().left;
-        const range = document.createRange();
-        homeLines.set(line, word);
-        // Measure native glyph positions so kerning and right alignment stay intact.
-        const letters = Array.from(word, (character, index) => {
-          range.setStart(text, index);
-          range.setEnd(text, index + 1);
-          return { character, left: range.getBoundingClientRect().left - left };
-        });
-        line.style.color = 'transparent';
-        letters.forEach(letter => {
-          const piece = document.createElement('span');
-          piece.className = 'home-intro-letter';
-          piece.textContent = letter.character;
-          piece.setAttribute('aria-hidden', 'true');
-          piece.style.left = `${letter.left}px`;
-          line.append(piece);
-          animations.push(piece.animate([
-            { opacity: 0 },
-            { opacity: 1 },
-          ], { duration: 1, delay: 100 + characterIndex++ * 40, easing: 'steps(1, end)', fill: 'both' }));
-        });
+        animations.push(line.animate([
+          { opacity: 0, transform: 'translate3d(0, 24px, 0)' },
+          { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+        ], { duration: 800, delay: 100, easing: ease, fill: 'both' }));
       });
       homeCardsEntrance = homeImagesReady.then(async () => {
         if (stopped || reducedMotion.matches) return;
@@ -264,14 +238,15 @@ async function playIntro({ preserveHeaderDate = false } = {}) {
       if (!element) return;
       if (isHome && element.hasAttribute('data-home-title-line')) return;
       const isBlockTitle = isBlock && element === title;
+      const isHomeDate = isHome && target === '.date';
       const isHeaderDate = !isHome && target === '.date';
       const isHomeFooter = isHome && Boolean(element.closest('.footer'));
       const isHomeContact = isHomeFooter && Boolean(element.closest('.contact'));
-      const distance = isHomeFooter ? (isHomeContact ? '-4px' : '-8px') : isHeaderDate ? '10px' : isBlockTitle ? '-24px' : '-10px';
+      const distance = isHomeDate ? '24px' : isHomeFooter ? (isHomeContact ? '-4px' : '-8px') : isHeaderDate ? '10px' : isBlockTitle ? '-24px' : '-10px';
       animations.push(element.animate([
         { opacity: 0, transform: `translate3d(0, ${distance}, 0)` },
         { opacity: 1, transform: 'translate3d(0, 0, 0)' },
-      ], { duration: isHomeFooter ? (isHomeContact ? 400 : 500) : isBlockTitle ? 900 : 650, delay, easing: ease, fill: 'both' }));
+      ], { duration: isHomeDate ? 800 : isHomeFooter ? (isHomeContact ? 400 : 500) : isBlockTitle ? 900 : 650, delay, easing: ease, fill: 'both' }));
     });
 
     reveal();
