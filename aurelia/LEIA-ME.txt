@@ -1,0 +1,192 @@
+AURELIA — PROTÓTIPO DESKTOP
+Case Aurelia da Enter · HTML, CSS e JavaScript
+
+COMO ABRIR
+Extraia o ZIP e abra index.html no navegador, mantendo a pasta assets ao lado
+dos arquivos styles.css e app.js. Não é necessário instalar dependências.
+Chrome, Edge ou Safari atualizados são recomendados.
+
+A prévia local desta sessão está em http://127.0.0.1:8765.
+Ela depende de o servidor local continuar aberto. Os arquivos funcionam de
+forma independente dessa prévia e não usam links temporários do Figma.
+
+Para servir a pasta localmente, opcionalmente execute dentro dela:
+python3 -m http.server 8765 --bind 127.0.0.1
+Depois abra http://127.0.0.1:8765.
+
+ROTEIRO PRINCIPAL
+1. Na página inicial, clique em Sign in para entrar na demonstração.
+2. No Overview, abra Private sunset cruise.
+3. Expanda View original guest request.
+4. Compare Shared cruise (€700) e Private cruise (€1,400). Os cards não são
+   selecionáveis; o cruzeiro privado mantém a borda preta de recomendado.
+5. Use + Add context. O painel sugere o aniversário de casamento do casal;
+   você pode editar, salvar ou apagar esse contexto.
+6. Use Guide Aurelia differently para escolher a orientação. Instruções
+   personalizadas precisam de um texto antes de salvar.
+7. Clique em Review message. O rascunho reflete o contexto e a orientação.
+   A revisão fica centralizada, sem menu lateral ou fila de solicitações,
+   com entrada gradual suave dos elementos. Editar não repete a animação.
+8. Use Edit message e Save changes para personalizar o texto.
+9. Clique em Send to guest para simular o envio. A solicitação passa para
+   Recently addressed; o painel passa a mostrar 03 em atenção e 09 aguardando.
+   O aviso aparece no topo, com check à esquerda e o texto
+   “Message sent successfully”. O envio continua sendo apenas simulado.
+10. Review next request abre a próxima solicitação pendente.
+
+OUTRAS AÇÕES
+O menu lateral mantém o fundo branco em todas as telas.
+O logo Aurelia das telas internas leva ao Overview. A revisão de mensagem
+exibe apenas logo, avatar e conteúdo central, conforme a referência enviada.
+Overview: título, indicadores, solicitações e rodapé aparecem gradualmente
+conforme entram na área visível, com uma breve sequência entre os cards.
+As imagens das solicitações usam carregamento sob demanda do navegador.
+A entrada gradual é desativada quando o sistema solicita movimento reduzido.
+Discover Aurelia: vai à seção de apresentação da página inicial.
+O vídeo principal da home roda em loop, sem som, na velocidade original
+(1×). Cada volta dura aproximadamente 10 segundos. Textos e botões
+ficam parados. O vídeo pausa fora da área visível ou com movimento reduzido.
+Guests: busca e consulta dos quatro perfis de exemplo.
+Activity: histórico local de contexto, orientação e mensagens simuladas.
+Guests e Activity também usam entrada gradual nos títulos e itens das listas,
+com a mesma transição suave do Overview e sequência curta entre os itens.
+Cada elemento aparece uma vez por visita, conforme entra na área visível.
+Avatar de Alexandra > Restart prototype: limpa os dados desta demonstração.
+Os painéis aceitam Escape e navegação pelo teclado.
+As alterações são mantidas no armazenamento local quando o navegador permite.
+
+ESCOPO E FIDELIDADE
+Somente desktop, conforme solicitado; não há versão mobile.
+A home também mantém textos, ícones e controles na escala compacta de
+1080 px. A imagem principal ganha largura com a janela. A faixa inferior
+de imagem e textos e o rodapé mantêm suas dimensões compactas, centralizados
+em uma única linha, preservando os espaçamentos internos.
+A partir do Overview, textos, ícones e controles mantêm os tamanhos da
+escala compacta de 1080 px. Os cards ganham largura com o espaço disponível,
+preservando os intervalos entre cards e seus espaçamentos internos.
+A separação entre as grandes colunas do workspace pode aumentar em até 64 px.
+O menu branco permanece fixo à esquerda, com 240 px de largura.
+Referência principal do Figma: 1728 px de largura.
+Foram preservados textos em inglês, fotos, ícones, fontes Georgia/Geist,
+paleta, raios, hierarquia, colunas e os estados das telas finais do case.
+
+Telas de referência:
+1:616 — Página inicial
+1:119 — Overview
+1:191 — Attention / Private sunset cruise
+4:476 — Adicionar contexto
+4:528 — Guide Aurelia
+1:401 — Review message
+1:484 — Awaiting guest response
+
+O Figma não contém interações de protótipo configuradas. A navegação, a edição,
+a persistência e as mudanças de estado foram implementadas a partir das ações
+visíveis nas telas. O texto expandido do pedido original e as telas auxiliares
+Guests, Activity e os detalhes das outras três solicitações foram completados
+para permitir a exploração do protótipo; não são telas finais fornecidas no
+Figma. As explorações de modelos, a documentação visual e a imagem promocional
+com notebook não fazem parte da interface operacional.
+
+LIMITES DA DEMONSTRAÇÃO
+Sign in entra diretamente na demonstração; não há autenticação real.
+Não há IA, consulta a fornecedores, reservas, pagamentos ou envio de mensagens.
+Todos os hóspedes, pedidos, valores e estados são exemplos locais do case.
+O botão Send to guest apenas altera o estado dentro do navegador.
+Datas de expiração e estados iniciais reproduzem o cenário do design.
+
+ARQUIVOS
+index.html — entrada do protótipo
+styles.css — estilos e tipografia
+app.js — navegação e interações
+assets/ — imagens, SVGs e fontes locais
+LEIA-ME.txt — instruções e limites
+
+VALIDAÇÃO
+Conferência visual das telas principais com as referências do Figma.
+Fluxo completo: início > Overview > solicitação > contexto > orientação >
+revisão > edição > envio simulado > espera pela resposta.
+Verificados: validação de instrução vazia, edição antes do envio, atualização
+dos contadores, persistência após recarga, busca de hóspedes, histórico,
+reinicialização e carregamento dos arquivos visuais locais.
+Testado no navegador em janelas desktop de 1728 px e 1440 px.
+
+ATUALIZAÇÃO DE LAYOUT
+Restaurado o layout responsivo para desktop, mantendo o zoom suave da home.
+
+ESCALA DO WORKSPACE
+Tipografia e controles na escala compacta de 1080 px em todos os desktops:
+título principal de 33,75 px e botões circulares de 40 px.
+Os cards aumentam de largura conforme a área disponível cresce.
+Intervalos constantes: indicadores de 10 px, cards de solicitações de 18,75 px
+e alternativas de 16,25 px. O espaço entre a foto e o conteúdo do card
+principal continua sem intervalo adicional, com padding interno de 20 px.
+O menu continua branco e fixo; o carregamento gradual é preservado.
+Os cards de Needs attention mantêm altura e padding idênticos em todas as
+seleções. A borda preta é sobreposta, sem deslocar texto ou os demais cards.
+Attention mantém o menu, a coluna Needs attention e o avatar estacionários.
+Ao entrar em Attention, a lista e os blocos de conteúdo aparecem gradualmente.
+A sequência acontece novamente ao voltar de Guests, Activity, Overview ou
+outra tela. Ao trocar de card, apenas o conteúdo inteiro
+da direita entra com uma transição única de 450 ms, sem sequência por seção.
+Essa transição também funciona nos dois sentidos entre Needs attention e
+Recently addressed, mantendo a lista lateral e o avatar sem animação.
+A preferência por movimento reduzido continua respeitada.
+O conteúdo da solicitação rola dentro da coluna direita, apenas quando
+ultrapassa a janela. Em janelas baixas, a lista lateral tem rolagem própria
+para manter todos os pedidos acessíveis. Trocar o pedido volta o conteúdo
+ao topo; atualizar contexto ou orientação preserva sua posição de leitura.
+A home mantém os textos e controles compactos, a imagem principal fluida
+e a faixa inferior fixa e centralizada. O vídeo roda na velocidade original, com uma camada preta de 12% por cima.
+
+HOME ATUALIZADA
+Verificada em 1080, 1920 e 2560 px: título de 145,43 px, subtítulo de
+26,25 px e navegação de 12,34 px em todas as larguras. Apenas a imagem
+principal amplia sua largura. A faixa de apresentação tem 859,375 px, com
+foto de 202,5 × 151,25 px, e permanece centralizada e sem mudança de colunas.
+O rodapé acompanha a mesma largura. Discover Aurelia e Sign in foram preservados.
+
+RECOMENDAÇÃO DA AURELIA
+Na seleção de alternativas do cruzeiro, a recomendação permanece sempre:
+Present both alternatives, leading with the private experience.
+The original private cruise is unavailable. The alternative better aligns
+with the guests' preference for privacy, despite exceeding their preferred
+budget.
+A orientação não altera esse texto. Os cards de alternativas não mudam
+por clique ou toque; o destaque do cruzeiro recomendado é fixo.
+
+AJUSTES DA FAIXA INFERIOR
+Rodapé da home: copyright com 15 px e assinatura com 12 px.
+A foto de Every detail / Every guest amplia suavemente em 4,5% ao passar
+o mouse ou receber foco pelo teclado. O quadro da imagem e o botão de seta
+ficam parados. O efeito respeita a preferência por movimento reduzido.
+
+CARDS DE ALTERNATIVAS E ENTRADA DA HOME
+As fotos das alternativas preenchem toda a largura do topo dos cards,
+sem margens negativas. A borda preta do card privado é uma camada fixa
+e não reduz a área da imagem. Os dois cards são apenas informativos.
+A home também usa entrada gradual: destaque principal, foto Every detail,
+textos de apresentação e rodapé aparecem ao entrar na área visível.
+A foto inferior usa carregamento sob demanda. Os tamanhos e espaçamentos
+são preservados; zoom e preferência por movimento reduzido continuam ativos.
+
+VÍDEO DO FUNDO PRINCIPAL
+Arquivo fornecido pelo usuário: assets/aurelia-sunset.mp4.
+Vídeo local de 1280 × 720 px, cerca de 10 segundos, reproduzido a 1×,
+em loop automático, sem som e sem controles sobre a interface.
+A imagem anterior permanece como pôster durante o carregamento.
+Os cards informativos e a entrada gradual da home continuam ativos.
+
+VALIDAÇÃO DAS ÚLTIMAS ALTERAÇÕES
+Cards: imagens alinhadas a 0 px das bordas superior e laterais; card privado
+com borda preta de 4 px fixa; nenhum dos dois cards é selecionável.
+Home: destaque principal, apresentação e rodapé entram gradualmente ao rolar.
+Vídeo: reprodução validada no navegador a 1×, sem som, em loop automático;
+retorna a reproduzir ao voltar para a home. Nenhum erro no console.
+
+CONTRASTE DO FUNDO
+Vídeo em velocidade normal (1×), com camada preta de 12% de opacidade.
+A camada fica acima do vídeo e abaixo de textos, botões e cartão informativo.
+
+BOTÕES DA HOME
+Discover Aurelia e Sign in usam padding horizontal de 17,5 px e fonte
+de 12,34 px (redução de 1 px). A largura mínima é de 85 px.
