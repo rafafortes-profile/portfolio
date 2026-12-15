@@ -57,7 +57,7 @@
   </header>
   <main class="stage" id="stage" aria-label="Apresentação" aria-busy="false" tabindex="0">
     <div class="page-frame" id="page-frame">
-      <img id="slide" src="pages/page-01.webp" alt="Página 1 de 24" width="1920" height="1080" draggable="false" decoding="async" fetchpriority="high">
+      <img id="slide" src="pages/page-01.webp?v=pngs-4k-20261215" alt="Página 1 de 24" width="3840" height="2160" draggable="false" decoding="async" fetchpriority="high">
       <div class="loading" aria-hidden="true"></div>
       <div class="error" id="error" hidden><span>Não foi possível carregar esta página.</span><button id="retry" type="button">Tentar novamente</button></div>
     </div>
@@ -80,7 +80,7 @@
     let page=1;
     let version=0;
     let zoom=1;
-    const source=n=>'pages/page-'+String(n).padStart(2,'0')+'.webp';
+    const source=n=>'pages/page-'+String(n).padStart(2,'0')+'.webp?v=pngs-4k-20261215';
     function fit(){
       const padding=innerWidth<=600?24:48;
       frame.style.setProperty('--fit-width',Math.max(1,Math.min(stage.clientWidth-padding,(stage.clientHeight-padding)*16/9))+'px');
