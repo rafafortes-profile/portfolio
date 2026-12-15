@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f3">
+  <meta name="description" content="Case Review — apresentação online.">
+  <title>Case Review</title>
+  <style>
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    :root{color-scheme:light;font-family:Arial,Helvetica,sans-serif;color:#242321;background:#f6f5f3}
+    body{margin:0}
+    button,input{font:inherit;color:inherit}
+    button{cursor:pointer;touch-action:manipulation}
+    button:disabled{cursor:default;opacity:.3}
+    button:focus-visible,input:focus-visible,main:focus-visible{outline:2px solid #8e7957;outline-offset:3px}
+    .toolbar{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 24px;border-bottom:1px solid #e8e5df;background:#fff}
+    h1{font-size:15px;font-weight:500;letter-spacing:-.3px;margin:0;white-space:nowrap}
+    .pagination,.tools{display:flex;align-items:center;gap:10px}
+    .tools{justify-content:flex-end}
+    .icon-button,.zoom-button{border:1px solid #e8e5df;border-radius:9px;background:#fff;height:34px;display:inline-flex;align-items:center;justify-content:center;padding:0 9px}
+    .icon-button{width:34px}
+    .zoom-button{font-size:12px;font-variant-numeric:tabular-nums;min-width:55px}
+    button:hover:not(:disabled){background:#f5f4f1;border-color:#d6d1c7}
+    svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+    .page-label{font-size:12px;display:flex;align-items:center;gap:8px;white-space:nowrap;color:#73716c;font-variant-numeric:tabular-nums}
+    #page-number{width:36px;height:32px;text-align:center;border:0;border-radius:6px;background:#f6f5f3;color:#242321;font-size:12px;appearance:textfield;-moz-appearance:textfield}
+    #page-number::-webkit-inner-spin-button,#page-number::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+    .stage{height:calc(100vh - 64px);height:calc(100dvh - 64px);overflow:auto;padding:24px;display:flex;scrollbar-gutter:stable both-edges;overscroll-behavior:contain}
+    .page-frame{width:calc(var(--fit-width, min(1200px, 90vw)) * var(--zoom, 1));flex:none;margin:auto;background:white;box-shadow:0 8px 34px #28221a0c;position:relative;aspect-ratio:16/9}
+    #slide{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;transition:opacity 160ms ease}
+    .stage[aria-busy="true"] #slide{opacity:.3}
+    .loading{position:absolute;width:26px;height:26px;border:2px solid #0002;border-top-color:#82765f;border-radius:50%;top:50%;left:50%;margin:-13px;pointer-events:none;animation:turn 1s linear infinite;display:none}
+    .stage[aria-busy="true"] .loading{display:block}
+    .error{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fff;color:#73716c;font-size:14px}
+    .error[hidden]{display:none}
+    .error button{border:1px solid #d6d1c7;border-radius:8px;padding:9px 14px;background:#fff}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @keyframes turn{to{transform:rotate(360deg)}}
+    @media(max-width:600px){.toolbar{padding:0 12px;gap:8px}h1{font-size:13px}.pagination,.tools{gap:5px}.page-label{gap:5px}.page-word{display:none}.stage{padding:12px}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <h1>Case Review</h1>
+    <nav class="pagination" aria-label="Navegação pelas páginas">
+      <button type="button" class="icon-button" id="previous" aria-label="Página anterior" title="Página anterior" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+      <label class="page-label"><span class="page-word">Página</span><input id="page-number" type="number" min="1" max="24" value="1" aria-label="Número da página"><span>de 24</span></label>
+      <button type="button" class="icon-button" id="next" aria-label="Próxima página" title="Próxima página"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+    </nav>
+    <div class="tools">
+      <button type="button" class="zoom-button" id="zoom" aria-label="Ampliar página para 150%" title="Ampliar página">100%</button>
+      <button type="button" class="icon-button" id="fullscreen" aria-label="Tela cheia" title="Tela cheia"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+    </div>
+  </header>
+  <main class="stage" id="stage" aria-label="Apresentação" aria-busy="false" tabindex="0">
+    <div class="page-frame" id="page-frame">
+      <img id="slide" src="pages/page-01.webp" alt="Página 1 de 24" width="1920" height="1080" draggable="false" decoding="async" fetchpriority="high">
+      <div class="loading" aria-hidden="true"></div>
+      <div class="error" id="error" hidden><span>Não foi possível carregar esta página.</span><button id="retry" type="button">Tentar novamente</button></div>
+    </div>
+  </main>
+  <p class="sr-only" role="status" id="status" aria-live="polite"></p>
+  <noscript><p>Ative o JavaScript para navegar entre as páginas.</p></noscript>
+  <script>
+    'use strict';
+    const total=24;
+    const stage=document.querySelector('#stage');
+    const frame=document.querySelector('#page-frame');
+    const slide=document.querySelector('#slide');
+    const pageNumber=document.querySelector('#page-number');
+    const previous=document.querySelector('#previous');
+    const next=document.querySelector('#next');
+    const zoomButton=document.querySelector('#zoom');
+    const fullscreen=document.querySelector('#fullscreen');
+    const error=document.querySelector('#error');
+    const status=document.querySelector('#status');
+    let page=1;
+    let version=0;
+    let zoom=1;
+    const source=n=>'pages/page-'+String(n).padStart(2,'0')+'.webp';
+    function fit(){
+      const padding=innerWidth<=600?24:48;
+      frame.style.setProperty('--fit-width',Math.max(1,Math.min(stage.clientWidth-padding,(stage.clientHeight-padding)*16/9))+'px');
+    }
+    function setZoom(value){
+      zoom=value;
+      frame.style.setProperty('--zoom',zoom);
+      zoomButton.textContent=Math.round(zoom*100)+'%';
+      zoomButton.setAttribute('aria-label',zoom===2?'Ajustar página à tela':'Ampliar página para '+(zoom===1?'150%':'200%'));
+      stage.scrollTo(0,0);
+    }
+    async function showPage(value,updateUrl=true){
+      const parsed=Number(value);
+      page=Number.isFinite(parsed)?Math.max(1,Math.min(total,Math.round(parsed))):1;
+      const thisVersion=++version;
+      previous.disabled=page===1;
+      next.disabled=page===total;
+      pageNumber.value=page;
+      error.hidden=true;
+      stage.setAttribute('aria-busy','true');
+      if(updateUrl)history.replaceState(null,'',location.pathname+location.search+(page===1?'':'#pagina-'+page));
+      const image=new Image();
+      image.src=source(page);
+      try{
+        await image.decode();
+        if(thisVersion!==version)return;
+        slide.src=image.src;
+        slide.alt='Página '+page+' de '+total;
+        stage.scrollTo(0,0);
+        stage.setAttribute('aria-busy','false');
+        status.textContent=slide.alt;
+        if(page<total){const preload=new Image();preload.src=source(page+1);}
+      }catch{
+        if(thisVersion!==version)return;
+        stage.setAttribute('aria-busy','false');
+        error.hidden=false;
+        status.textContent='Não foi possível carregar a página '+page+'.';
+      }
+    }
+    previous.addEventListener('click',()=>showPage(page-1));
+    next.addEventListener('click',()=>showPage(page+1));
+    pageNumber.addEventListener('change',()=>showPage(pageNumber.value));
+    pageNumber.addEventListener('keydown',event=>{if(event.key==='Enter'){showPage(pageNumber.value);pageNumber.blur();}});
+    document.querySelector('#retry').addEventListener('click',()=>showPage(page));
+    zoomButton.addEventListener('click',()=>setZoom(zoom===1?1.5:zoom===1.5?2:1));
+    slide.addEventListener('contextmenu',event=>event.preventDefault());
+    if(!document.fullscreenEnabled)fullscreen.hidden=true;
+    fullscreen.addEventListener('click',async()=>{
+      try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{/* Browser fullscreen may be unavailable. */}
+    });
+    document.addEventListener('fullscreenchange',()=>{fullscreen.setAttribute('aria-label',document.fullscreenElement?'Sair da tela cheia':'Tela cheia');fit();});
+    document.addEventListener('keydown',event=>{
+      if(event.target instanceof HTMLInputElement||event.ctrlKey||event.metaKey||event.altKey)return;
+      if(['ArrowRight','PageDown','ArrowLeft','PageUp','Home','End'].includes(event.key)){
+        event.preventDefault();
+        if(event.key==='Home')showPage(1);
+        else if(event.key==='End')showPage(total);
+        else showPage(page+(['ArrowRight','PageDown'].includes(event.key)?1:-1));
+      }
+    });
+    window.addEventListener('resize',fit);
+    fit();
+    const initial=location.hash.match(/^#pagina-(\d+)$/);
+    showPage(initial?Number(initial[1]):1,false);
+  </script>
+</body>
+</html>
